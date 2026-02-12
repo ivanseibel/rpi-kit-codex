@@ -80,7 +80,7 @@ function addFile(fileSet, file) {
 
 async function promptYesNo(question) {
 	if (!process.stdin.isTTY) {
-		throw new Error("Non-interactive shell; cannot prompt");
+		return false;
 	}
 
 	return new Promise((resolve) => {
@@ -94,6 +94,10 @@ async function promptYesNo(question) {
 			resolve(answer.trim().toLowerCase() === "y");
 		});
 	});
+}
+
+function toPosixRelativePath(relPath) {
+	return relPath.split(path.sep).join("/");
 }
 
 async function copyFileWithMode({
@@ -346,6 +350,7 @@ async function main() {
 		path.join(kitRoot, ".agents"),
 		path.join(kitRoot, ".rpi"),
 		path.join(kitRoot, "AGENTS.md"),
+		path.join(kitRoot, ".github/workflows/rpi-validate.yml"),
 	];
 
 	for (const item of includeRoots) {
@@ -427,8 +432,8 @@ async function main() {
 
 	const files = Array.from(fileSet).sort();
 	for (const src of files) {
-		const rel = path.relative(kitRoot, src);
-		if (rel.startsWith(".github/workflows/")) {
+		const rel = toPosixRelativePath(path.relative(kitRoot, src));
+		if (rel.startsWith(".rpi/projects/")) {
 			continue;
 		}
 		if (templateTargets.has(rel)) {

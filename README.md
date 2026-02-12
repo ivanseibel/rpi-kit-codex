@@ -69,6 +69,7 @@ file:.rpi/AGENTS.md=overwrite
 The installer copies the core kit roots and also scans skill and documentation markdown files for local link targets. Any referenced local paths found are added to the copy list if they exist in the kit. Rules:
 
 - Absolute links like /path/to/file resolve from the target repo root.
+- Absolute links like /path/to/file resolve from the kit root during scanning (and are installed into the target at the same relative path).
 - Relative links resolve from the referencing file directory.
 - Links with http, https, mailto, or # anchors are ignored.
 
@@ -81,4 +82,4 @@ Templates are optional. If present, templates live in rpi-kit/templates and end 
 ## Notes
 
 - The installer only copies the RPI kit artifacts and referenced dependencies.
-- The kit includes validation workflow, instructions, prompts, skills, and RPI docs.
+- The kit includes the validation workflow (.github/workflows/rpi-validate.yml), instructions, prompts, skills, and RPI docs.

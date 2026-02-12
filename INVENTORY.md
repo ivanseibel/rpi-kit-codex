@@ -22,10 +22,13 @@ This inventory enumerates the required RPI workflow artifacts and their dependen
 
 - .rpi/docs/
 
+## CI Validation
+
+- .github/workflows/rpi-validate.yml
+
 ## RPI Projects
 
-- .rpi/projects/
- - .rpi/projects/rpikit/research.md
+- .rpi/projects/ (created per target repo; not installed from this kit’s internal example projects)
 
 ## Installer
 

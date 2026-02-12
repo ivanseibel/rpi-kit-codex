@@ -15,8 +15,7 @@ rpi_root=".rpi"
 projects_root="${rpi_root}/projects"
 
 if [[ ! -d "$projects_root" ]]; then
-  echo "Error: .rpi/projects directory not found at repository root." >&2
-  exit 1
+  mkdir -p "$projects_root"
 fi
 
 # Find max prefix from existing NNNN- directories
