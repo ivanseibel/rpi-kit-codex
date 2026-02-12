@@ -2,6 +2,16 @@
 
 This folder packages the RPI workflow artifacts so they can be copied into another repository.
 
+## How the RPI workflow is implemented (Codex)
+
+- This kit is designed to work with **Codex-style instruction discovery** using repository-backed artifacts.
+- **Custom instructions (governance + phase gates):** `AGENTS.md` (repo-wide) and `.rpi/AGENTS.md` (directory-scoped; kept identical).
+- **Skills (on-demand workflows/resources):** `.agents/skills/<skill>/` (notably `.agents/skills/rpi-workflow/`).
+- **Docs:** `.rpi/docs/` (start with `.rpi/docs/rpi-workflow.md`).
+- **CI validation:** `.github/workflows/rpi-validate.yml` checks governance + skills and ensures legacy VS Code/Copilot instruction locations are not present.
+
+See `INVENTORY.md` for the complete list of shipped artifacts.
+
 ## Kit Root
 
 - Kit root: rpi-kit (copyable folder)
@@ -82,4 +92,4 @@ Templates are optional. If present, templates live in rpi-kit/templates and end 
 ## Notes
 
 - The installer only copies the RPI kit artifacts and referenced dependencies.
-- The kit includes the validation workflow (.github/workflows/rpi-validate.yml), instructions, prompts, skills, and RPI docs.
+- The kit includes Codex custom instructions (`AGENTS.md` + `.rpi/AGENTS.md`), skills (`.agents/skills/`), docs (`.rpi/docs/`), and CI validation (`.github/workflows/rpi-validate.yml`).
