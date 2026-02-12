@@ -7,6 +7,12 @@ const readline = require("node:readline");
 const VALID_MODES = new Set(["skip", "overwrite", "prompt"]);
 const ROOT_PREFIXES = [".agents/", ".rpi/", "AGENTS.md"];
 
+const EXCLUDED_REPO_REL_PREFIXES = [".rpi/projects/"];
+const EXCLUDED_REPO_REL_EXACT = new Set([
+	".rpi/projects",
+	".rpi/scripts/rpi-worktree-codex.sh", // kit-only helper; do not install into targets
+]);
+
 function usage() {
 	console.log(
 		"Usage: install.js [--target <path>] [--mode <skip|overwrite|prompt>] [--config <path>] [--dry-run]",
@@ -17,6 +23,25 @@ function usage() {
 
 function isDirectory(stat) {
 	return stat?.isDirectory();
+}
+
+function isExcludedRepoRelPath(repoRelPath) {
+	const normalized = repoRelPath
+		.trim()
+		.replace(/^\.\//, "")
+		.replace(/^\/+/g, "");
+
+	if (EXCLUDED_REPO_REL_EXACT.has(normalized)) {
+		return true;
+	}
+
+	for (const prefix of EXCLUDED_REPO_REL_PREFIXES) {
+		if (normalized.startsWith(prefix)) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
 function ensureMode(mode, context) {
@@ -415,6 +440,9 @@ async function main() {
 		for (const template of templateFiles) {
 			const content = await fs.promises.readFile(template, "utf8");
 			const targetPath = extractTemplateTarget(content, template);
+			if (isExcludedRepoRelPath(targetPath)) {
+				continue;
+			}
 			templateTargets.add(targetPath);
 
 			const rpiContent = extractRpiSection(content);
@@ -432,17 +460,17 @@ async function main() {
 
 	const files = Array.from(fileSet).sort();
 	for (const src of files) {
-		const rel = toPosixRelativePath(path.relative(kitRoot, src));
-		if (rel.startsWith(".rpi/projects/")) {
+		const relPosix = toPosixRelativePath(path.relative(kitRoot, src));
+		if (isExcludedRepoRelPath(relPosix)) {
 			continue;
 		}
-		if (templateTargets.has(rel)) {
+		if (templateTargets.has(relPosix)) {
 			continue;
 		}
-		const override = fileOverrides.get(rel);
+		const override = fileOverrides.get(relPosix);
 		await copyFileWithMode({
 			src,
-			rel,
+			rel: relPosix,
 			destRoot: targetRoot,
 			mode,
 			override,

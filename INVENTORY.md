@@ -26,6 +26,10 @@ This inventory enumerates the required RPI workflow artifacts and their dependen
 
 - .github/workflows/rpi-validate.yml
 
+## Helper Scripts
+
+- .rpi/scripts/rpi-worktree-codex.sh (kit-only; excluded from installation into target repositories)
+
 ## RPI Projects
 
 - .rpi/projects/ (created per target repo; not installed from this kit’s internal example projects)
