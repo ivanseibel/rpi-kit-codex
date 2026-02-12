@@ -7,10 +7,10 @@ const readline = require("node:readline");
 const VALID_MODES = new Set(["skip", "overwrite", "prompt"]);
 const ROOT_PREFIXES = [".agents/", ".rpi/", "AGENTS.md"];
 
-const EXCLUDED_REPO_REL_PREFIXES = [".rpi/projects/"];
+const EXCLUDED_REPO_REL_PREFIXES = [".rpi/projects/", ".rpi/scripts/"];
 const EXCLUDED_REPO_REL_EXACT = new Set([
 	".rpi/projects",
-	".rpi/scripts/rpi-worktree-codex.sh", // kit-only helper; do not install into targets
+	".rpi/scripts",
 ]);
 
 function usage() {
@@ -105,7 +105,7 @@ function addFile(fileSet, file) {
 
 async function promptYesNo(question) {
 	if (!process.stdin.isTTY) {
-		return false;
+		throw new Error("Non-interactive shell; cannot prompt");
 	}
 
 	return new Promise((resolve) => {
@@ -375,7 +375,6 @@ async function main() {
 		path.join(kitRoot, ".agents"),
 		path.join(kitRoot, ".rpi"),
 		path.join(kitRoot, "AGENTS.md"),
-		path.join(kitRoot, ".github/workflows/rpi-validate.yml"),
 	];
 
 	for (const item of includeRoots) {
@@ -462,6 +461,9 @@ async function main() {
 	for (const src of files) {
 		const relPosix = toPosixRelativePath(path.relative(kitRoot, src));
 		if (isExcludedRepoRelPath(relPosix)) {
+			continue;
+		}
+		if (relPosix.startsWith(".github/workflows/")) {
 			continue;
 		}
 		if (templateTargets.has(relPosix)) {

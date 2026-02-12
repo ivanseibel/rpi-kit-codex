@@ -24,7 +24,7 @@ This inventory enumerates the required RPI workflow artifacts and their dependen
 
 ## CI Validation
 
-- .github/workflows/rpi-validate.yml
+- .github/workflows/rpi-validate.yml (kit-only; excluded from installation into target repositories)
 
 ## Helper Scripts
 

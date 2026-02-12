@@ -8,7 +8,7 @@ This folder packages the RPI workflow artifacts so they can be copied into anoth
 - **Custom instructions (governance + phase gates):** `AGENTS.md` (repo-wide) and `.rpi/AGENTS.md` (directory-scoped; kept identical).
 - **Skills (on-demand workflows/resources):** `.agents/skills/<skill>/` (notably `.agents/skills/rpi-workflow/`).
 - **Docs:** `.rpi/docs/` (start with `.rpi/docs/rpi-workflow.md`).
-- **CI validation:** `.github/workflows/rpi-validate.yml` checks governance + skills and ensures legacy VS Code/Copilot instruction locations are not present.
+- **CI validation (kit repo only):** `.github/workflows/rpi-validate.yml` checks governance + skills and ensures legacy VS Code/Copilot instruction locations are not present. It is not installed into target repositories.
 
 See `INVENTORY.md` for the complete list of shipped artifacts.
 
@@ -92,7 +92,9 @@ Templates are optional.
 ## Notes
 
 - The installer only copies the RPI kit artifacts and referenced dependencies.
-- The kit includes Codex custom instructions (`AGENTS.md` + `.rpi/AGENTS.md`), skills (`.agents/skills/`), docs (`.rpi/docs/`), and CI validation (`.github/workflows/rpi-validate.yml`).
+- The kit includes Codex custom instructions (`AGENTS.md` + `.rpi/AGENTS.md`), skills (`.agents/skills/`), and docs (`.rpi/docs/`).
+- `.rpi/scripts/` is excluded from installation into target repositories.
+- `.github/workflows/` is excluded from installation into target repositories (including `.github/workflows/rpi-validate.yml`).
 - `.rpi/projects/` is intentionally excluded from installation into target repositories.
 
 ## Local-Only Worktree Setup
@@ -101,7 +103,7 @@ This workflow installs Codex scaffold files into a dedicated Git worktree withou
 
 ### Problem and Goal
 
-When you want RPI Codex workflow support for a project, scaffold files are needed on disk (`.agents/`, `.rpi/`, `AGENTS.md`, `.github/workflows/rpi-validate.yml`). In some setups, you do not want those files committed or pushed.
+When you want RPI Codex workflow support for a project, scaffold files are needed on disk (`.agents/`, `.rpi/`, `AGENTS.md`). In some setups, you do not want those files committed or pushed.
 
 Goal:
 
