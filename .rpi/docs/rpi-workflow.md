@@ -55,5 +55,6 @@ These replace the prior VS Code/Copilot instruction-file approach.
 ## Resources
 
 - Skill details: `.agents/skills/rpi-workflow/SKILL.md`
+- Research template: `.agents/skills/rpi-workflow/resources/research-template.md`
 - Plan template: `.agents/skills/rpi-workflow/resources/plan-template.md`
 - Validation guide: `.agents/skills/rpi-workflow/resources/validation/README.md`
