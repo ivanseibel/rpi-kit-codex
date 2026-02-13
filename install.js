@@ -224,6 +224,40 @@ function extractRpiSection(content) {
 	return `${output.join("\n")}\n`;
 }
 
+function extractKitDocumentation(content) {
+	// Extract only Section A (Kit Documentation) from AGENTS.md
+	// Content between <!-- RPI:KIT-DOCUMENTATION:START --> and <!-- RPI:KIT-DOCUMENTATION:END -->
+	const lines = content.split(/\r?\n/);
+	const output = [];
+	let inKit = false;
+	let startLine = -1;
+	let endLine = -1;
+
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (line.includes("<!-- RPI:KIT-DOCUMENTATION:START -->")) {
+			inKit = true;
+			startLine = i;
+			continue;
+		}
+		if (line.includes("<!-- RPI:KIT-DOCUMENTATION:END -->")) {
+			inKit = false;
+			endLine = i;
+			continue;
+		}
+		if (inKit) {
+			output.push(line);
+		}
+	}
+
+	// Debug: log what was found
+	if (process.env.DEBUG_RPI) {
+		console.error(`[DEBUG] KIT-DOCUMENTATION found at lines ${startLine}-${endLine}, extracted ${output.length} lines`);
+	}
+
+	return `${output.join("\n")}\n`;
+}
+
 async function writeTemplate({
 	content,
 	rel,
@@ -469,6 +503,23 @@ async function main() {
 		if (templateTargets.has(relPosix)) {
 			continue;
 		}
+
+		// Special handling for AGENTS.md: extract only Kit Documentation section
+		if (relPosix === "AGENTS.md") {
+			const content = await fs.promises.readFile(src, "utf8");
+			const kitContent = extractKitDocumentation(content);
+			const override = fileOverrides.get(relPosix);
+			await writeTemplate({
+				content: kitContent,
+				rel: relPosix,
+				destRoot: targetRoot,
+				mode,
+				override,
+				dryRun,
+			});
+			continue;
+		}
+
 		const override = fileOverrides.get(relPosix);
 		await copyFileWithMode({
 			src,
