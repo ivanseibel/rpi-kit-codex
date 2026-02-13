@@ -16,7 +16,7 @@ Use the scaffolder script:
 bash .agents/skills/rpi-workflow/scripts/rpi-new.sh "My Project"
 ```
 
-This creates `.rpi/projects/NNNN-my-project/research.md`, where `NNNN` is the next sequential prefix.
+This creates `.rpi/projects/yyyymmdd-my-project/research.md`, where `yyyymmdd` is the current date.
 
 ## Codex instruction entry points
 
