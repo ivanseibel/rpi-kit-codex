@@ -175,7 +175,6 @@ fi
 
 SCAFFOLD_CHECK_PATHS="
 .agents
-AGENTS.md
 .rpi/AGENTS.md
 .rpi/docs
 .rpi/reusable-prompts
@@ -203,7 +202,6 @@ fi
 EXCLUDE_FILE="$WORKTREE/.gitignore.rpi-local"
 
 append_exclude_rule "$EXCLUDE_FILE" "/.agents/"
-append_exclude_rule "$EXCLUDE_FILE" "/AGENTS.md"
 append_exclude_rule "$EXCLUDE_FILE" "/.rpi/AGENTS.md"
 append_exclude_rule "$EXCLUDE_FILE" "/.rpi/docs/"
 append_exclude_rule "$EXCLUDE_FILE" "/.rpi/reusable-prompts/"
@@ -228,7 +226,6 @@ while IFS= read -r path; do
   [ -n "$path" ] || continue
   case "$path" in
     .agents/*|\
-    AGENTS.md|\
     .rpi/AGENTS.md|\
     .rpi/docs/*|\
     .rpi/reusable-prompts/*|\

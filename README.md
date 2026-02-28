@@ -5,7 +5,8 @@ This folder packages the RPI workflow artifacts so they can be copied into anoth
 ## How the RPI workflow is implemented (Codex)
 
 - This kit is designed to work with **Codex-style instruction discovery** using repository-backed artifacts.
-- **Custom instructions (governance + phase gates):** `AGENTS.md` (repo-wide) and `.rpi/AGENTS.md` (directory-scoped; kept identical).
+- **Workflow governance (target repos):** `.rpi/AGENTS.md`.
+- **Kit-maintenance guidance (kit repo only):** `AGENTS.md`.
 - **Skills (on-demand workflows/resources):** `.agents/skills/<skill>/` (notably `.agents/skills/rpi-workflow/`).
 - **Docs:** `.rpi/docs/` (start with `.rpi/docs/rpi-workflow.md`).
 - **CI validation (kit repo only):** `.github/workflows/rpi-validate.yml` checks governance + skills and ensures legacy VS Code/Copilot instruction locations are not present. It is not installed into target repositories.
@@ -70,7 +71,6 @@ The config file is line-based key/value pairs:
 default=skip
 
 # per-file overrides
-file:AGENTS.md=overwrite
 file:.rpi/AGENTS.md=overwrite
 ```
 
@@ -79,7 +79,7 @@ file:.rpi/AGENTS.md=overwrite
 The installer copies the core kit roots and also scans skill and documentation markdown files for local link targets. Any referenced local paths found are added to the copy list if they exist in the kit. Rules:
 
 - Absolute links like `/path/to/file` resolve from the kit root during scanning (and are installed into the target at the same relative path).
-- Repo-root style links like `.agents/...`, `.rpi/...`, and `AGENTS.md` resolve from the kit root during scanning.
+- Repo-root style links like `.agents/...` and `.rpi/...` resolve from the kit root during scanning.
 - Relative links resolve from the referencing file directory.
 - Links with http, https, mailto, or # anchors are ignored.
 
@@ -92,7 +92,8 @@ Templates are optional.
 ## Notes
 
 - The installer only copies the RPI kit artifacts and referenced dependencies.
-- The kit includes Codex custom instructions (`AGENTS.md` + `.rpi/AGENTS.md`), skills (`.agents/skills/`), and docs (`.rpi/docs/`).
+- The kit installs workflow governance from `.rpi/AGENTS.md`, plus skills (`.agents/skills/`) and docs (`.rpi/docs/`).
+- Root `AGENTS.md` is kit-only and is not installed to target repositories.
 - `.rpi/scripts/` is excluded from installation into target repositories.
 - `.github/workflows/` is excluded from installation into target repositories (including `.github/workflows/rpi-validate.yml`).
 - `.rpi/projects/` is intentionally excluded from installation into target repositories.
@@ -103,7 +104,7 @@ This workflow installs Codex scaffold files into a dedicated Git worktree withou
 
 ### Problem and Goal
 
-When you want RPI Codex workflow support for a project, scaffold files are needed on disk (`.agents/`, `.rpi/`, `AGENTS.md`). In some setups, you do not want those files committed or pushed.
+When you want RPI Codex workflow support for a project, scaffold files are needed on disk (`.agents/`, `.rpi/`). In some setups, you do not want those files committed or pushed.
 
 Goal:
 

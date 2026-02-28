@@ -16,9 +16,7 @@ Constraint,Definition,Technical Enforcement
 Read-Only Access,"The agent/developer may read files, grep logs, and search docs, but MUST NOT modify a single line of code.","Use a read-only tool set in the Research phase (no file edits)."  
 No Solutioning,"The output must describe what exists, not what will be built. No architecture diagrams or pseudocode.","Governance: Research output must be facts/patterns only."  
 Citations Required,"Every claim regarding system behavior must be backed by a file path, line number, or documentation link.","Process requirement: all assertions must be cited."
-
-## 3\. The Research Artifact (research.md)
-
+Single-Artifact Output,"The only file the Researcher may write is research.md. No supplemental markdowns, drafts, notes, checklists, or implementation previews. Writing any additional file is a critical phase violation.","Governance: stop immediately and notify the operator if any other file is produced."
 The output of this phase is a single markdown file named research.md. This file serves as the **immutable input** for the Plan phase.
 
 ### Artifact Schema
